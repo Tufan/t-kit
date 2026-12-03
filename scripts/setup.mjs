@@ -454,21 +454,32 @@ ok('Tables created')
 
 // ---------------------------------------------------------------- 6. seed
 
-step(6, TOTAL, 'Adding example data')
+step(6, TOTAL, 'Adding you, and some example data')
 
-// The examples only show up for the person they belong to, so ask who that
-// is. Use the address you will sign in with.
+// Sign-up is closed, so without an address nobody could get in, you included.
+// The examples also only show up for the person they belong to.
 const rl2 = createInterface({ input: process.stdin, output: process.stdout })
-const seedEmail = (await rl2.question('  Email you will sign in with: ')).trim()
+let seedEmail = ''
+while (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(seedEmail)) {
+  if (seedEmail) warn('That does not look like an email address')
+  seedEmail = (await rl2.question('  Email you will sign in with: ')).trim()
+}
 rl2.close()
 
-if (!seedEmail) {
-  warn('No email given, the examples will look empty until you add your own rows')
+try {
+  run('npm', ['run', 'add-person'], { PERSON_EMAIL: seedEmail })
+  ok(`${seedEmail} can sign in`)
+} catch {
+  stop(
+    "Couldn't add you to the app",
+    'Only people who have been added can sign in, so you would be locked out.',
+    'Run `npm run setup` again. If it fails twice, send me what you see.'
+  )
 }
 
 try {
-  run('npm', ['run', 'seed'], seedEmail ? { SEED_EMAIL: seedEmail } : {})
-  ok(seedEmail ? `Example data added for ${seedEmail}` : 'Example data added')
+  run('npm', ['run', 'seed'], { SEED_EMAIL: seedEmail })
+  ok(`Example data added for ${seedEmail}`)
 } catch {
   warn('Could not add example data - not fatal, your app will just start empty')
 }
@@ -555,6 +566,10 @@ say(`  ${c.bold}npm run signin-link${c.reset}`)
 say()
 say(`  ${c.dim}Run that whenever you like. Paste the link it prints into${c.reset}`)
 say(`  ${c.dim}your browser.${c.reset}`)
+say()
+say(`  ${c.dim}Only you can sign in. To let someone else in:${c.reset}`)
+say()
+say(`  ${c.bold}npm run add-person their@email.com${c.reset}`)
 say()
 say(`  ${c.dim}Your code is connected to this site, so anything you commit${c.reset}`)
 say(`  ${c.dim}goes live automatically.${c.reset}`)

@@ -10,7 +10,11 @@ export function LoginForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setState('sending')
-    const { error } = await signIn.magicLink({ email, callbackURL: '/' })
+    const { error } = await signIn.magicLink({
+      email,
+      callbackURL: '/',
+      errorCallbackURL: '/login',
+    })
     setState(error ? 'error' : 'sent')
   }
 

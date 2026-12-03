@@ -20,6 +20,7 @@ import { emailOTP } from 'better-auth/plugins'
 
 // inside plugins: [ ... ]
 emailOTP({
+  disableSignUp: true, // only people you have added, same as the link
   async sendVerificationOTP({ email, otp }) {
     // Same place your magic link goes. Swap for Resend when you have it.
     console.log(`\n  Sign-in code for ${email}: ${otp}\n`)

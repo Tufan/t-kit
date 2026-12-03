@@ -174,6 +174,9 @@ values, and the login page grows a **Continue with Google** button to match.
 Restart `npm run dev` afterwards - changes to `.env.local` are only read when
 the server starts.
 
+Only people you have added can get in, whichever Google account they pick. See
+[letting-people-in.md](letting-people-in.md).
+
 If the button does not appear, the app cannot see the two values: check they
 are in `.env.local` and that you restarted the server.
 
@@ -199,6 +202,9 @@ Testing. Go back to **Audience** and publish it.
 
 **Signed in fine last week, now it will not** - also Testing. Seven days.
 Publish it.
+
+**"That email address hasn't been added to this app"** - run
+`npm run add-person` with the address of that Google account.
 
 **It sends you to `localhost` from a Codespace** - `BETTER_AUTH_URL` is
 missing from `.env.local`, or the server has not been restarted since you

@@ -112,7 +112,7 @@ const minsLeft = minsLeftRaw === null ? null : Math.max(0, Math.round(minsLeftRa
 
 console.log(`\n  Sign-in link${email ? ` for ${email}` : ''}:\n`)
 console.log(
-  `  ${site}/api/auth/magic-link/verify?token=${token}&callbackURL=%2F\n`
+  `  ${site}/api/auth/magic-link/verify?token=${token}&callbackURL=%2F&errorCallbackURL=%2Flogin\n`
 )
 if (minsLeft !== null) {
   console.log(`  Valid for about ${minsLeft} more minute${minsLeft === 1 ? '' : 's'}.\n`)

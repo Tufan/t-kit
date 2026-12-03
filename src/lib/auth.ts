@@ -28,8 +28,13 @@ export const auth = betterAuth({
   // CODESPACE_NAME, so this is empty once deployed.
   trustedOrigins: process.env.CODESPACE_NAME ? ['http://localhost:3000'] : [],
 
+  // Sign-up is closed: only people already in the `user` table can sign in.
+  // Add someone with `npm run add-person their@email.com`. That is what each
+  // `disableSignUp` below does, so any new sign-in method needs it too.
+  // See docs/add-ons/letting-people-in.md.
   plugins: [
     magicLink({
+      disableSignUp: true,
       sendMagicLink: async ({ email, url }) => {
         // Until you connect an email service, the sign-in link is printed
         // here in the terminal (and in your Vercel logs). Copy and paste it
@@ -50,5 +55,7 @@ export const auth = betterAuth({
   // Without it, Google quietly reuses whichever account was picked last, so
   // someone who picks the wrong one (a partner's, a work account) can never
   // get back to the chooser to pick the right one.
-  socialProviders: googleCredentials ? { google: { ...googleCredentials, prompt: 'select_account' } } : {},
+  socialProviders: googleCredentials
+    ? { google: { ...googleCredentials, disableSignUp: true, prompt: 'select_account' } }
+    : {},
 })

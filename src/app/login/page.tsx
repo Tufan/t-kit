@@ -3,7 +3,22 @@ import { getUser } from '@/lib/session'
 import { LoginForm } from './login-form'
 import { GoogleButton } from './google-button'
 
-export default async function LoginPage() {
+/** Why a sign-in was refused, from the code Better Auth puts in the address. */
+function problemFor(code: string) {
+  if (code === 'INVALID_TOKEN') return 'That link has expired or been used. Ask for a new one.'
+  // account_not_linked: added before email addresses were marked verified. Adding them again fixes it.
+  if (['signup_disabled', 'new_user_signup_disabled', 'account_not_linked'].includes(code)) {
+    return 'That email address hasn’t been added to this app. Try another, or ask the owner to add it.'
+  }
+  return 'That didn’t work. Try again.'
+}
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>
+}) {
+  const { error } = await searchParams
   if (await getUser()) redirect('/')
 
   // Only offer Google if it has been set up - otherwise the button would
@@ -18,6 +33,12 @@ export default async function LoginPage() {
           ? 'Use your Google account, or we’ll email you a link.'
           : 'We’ll email you a link. No password to remember.'}
       </p>
+
+      {error && (
+        <p role="alert" className="mb-4 text-sm text-red-600">
+          {problemFor(String(error))}
+        </p>
+      )}
 
       {google && (
         <div className="mb-6 flex flex-col gap-3">

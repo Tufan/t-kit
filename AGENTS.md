@@ -48,6 +48,9 @@ writing any code.
 - **Every user-owned table has a `userId` column** referencing `user.id`.
   Every query filters by the signed-in user. No exceptions - this is what
   stops one person seeing another's data.
+- **Sign-up is closed.** Only people in the `user` table can sign in, added
+  with `npm run add-person`. Any sign-in method you add needs `disableSignUp`
+  too. Do not open it unless they ask: see `docs/add-ons/letting-people-in.md`.
 - **Schema lives in `src/lib/schema/`.** Add a table there, then run
   `npm run db:push` to apply it. Never write raw `CREATE TABLE`.
 - **Money is stored in pence/cents as an integer**, never a float.
@@ -117,6 +120,7 @@ When they have applied everything they want, update `version` in
 npm run dev              # local dev server
 npm run db:push          # apply schema changes to the database
 npm run db:studio        # browse the database in a UI
+npm run add-person a@b.com  # let someone sign in
 npm run seed             # re-seed example data
 npm run examples:remove  # delete the example apps
 npx vercel deploy --prod # put changes live
