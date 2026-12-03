@@ -187,6 +187,18 @@ To send real emails: [add-ons/sending-email.md](add-ons/sending-email.md)
 
 ---
 
+## "That email address hasn't been added to this app"
+
+Only people you have added can sign in. Add them, then try again:
+
+```bash
+npm run add-person their@email.com
+```
+
+Check the spelling, and that it is the address they are actually using.
+
+---
+
 ## "relation ... does not exist"
 
 The table your code wants isn't in the database yet.

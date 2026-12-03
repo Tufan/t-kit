@@ -1,6 +1,6 @@
 {
   "name": "t-kit",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -11,6 +11,7 @@
     "db:push": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs push",
     "db:studio": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs studio",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "add-person": "node --env-file=.env.local scripts/add-person.mjs",
     "signin-link": "node --env-file=.env.local scripts/signin-link.mjs",
     "examples:remove": "node scripts/remove-examples.mjs"
   },
@@ -18,7 +19,7 @@
     "@neondatabase/serverless": "1.1.0",
     "better-auth": "1.7.2",
     "drizzle-orm": "0.45.2",
-    "next": "16.3.4",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -29,8 +30,8 @@
     "@types/react-dom": "19.2.5",
     "drizzle-kit": "0.31.10",
     "tailwindcss": "4.3.3",
-    "vercel": "51.2.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vercel": "51.2.1"
   },
   "engines": {
     "node": ">=20.9.0"

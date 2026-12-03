@@ -117,7 +117,7 @@ Then, either way:
 
 ---
 
-## Two things that look broken and are not
+## Three things that look broken and are not
 
 **`npm run dev` never finishes.** It sits there instead of coming back to a
 prompt. It is meant to: it keeps running and watches your files for changes.
@@ -126,6 +126,9 @@ the top right of the panel.
 
 **No sign-in email arrives.** Sending real email is not set up yet, so the
 link goes to your logs instead. `npm run signin-link` prints it.
+
+**Someone else can't sign in.** Only people you have added can.
+`npm run add-person their@email.com` lets them in.
 
 Anything else: [docs/when-it-goes-wrong.md](docs/when-it-goes-wrong.md), or
 paste the error into Claude and ask what it means.
@@ -222,6 +225,7 @@ After that: `git push` before you switch, `git pull` when you arrive.
 ```bash
 npm run dev              # work on it locally
 npm run signin-link      # print your sign-in link
+npm run add-person a@b.com  # let someone sign in
 npm run db:push          # after adding or changing a table
 npm run db:studio        # browse your data
 npm run seed             # restore the example data

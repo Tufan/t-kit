@@ -18,7 +18,11 @@ export function GoogleButton() {
     setState('sending')
     // On success the browser leaves for Google and never comes back to this
     // line, so there is no need to reset the button.
-    const { error } = await signIn.social({ provider: 'google', callbackURL: '/' })
+    const { error } = await signIn.social({
+      provider: 'google',
+      callbackURL: '/',
+      errorCallbackURL: '/login',
+    })
     if (error) setState('error')
   }
 

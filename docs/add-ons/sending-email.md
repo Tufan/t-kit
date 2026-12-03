@@ -47,6 +47,9 @@ arrive. It is not broken - it is this.
 
 ### Sending to other people
 
+First add them, or their link will be refused: `npm run add-person
+their@email.com`. See [letting-people-in.md](letting-people-in.md).
+
 Verify a subdomain you own - the same one your app uses is fine,
 `meals.yourname.com`:
 

@@ -29,6 +29,47 @@ they should never be restored uninvited.
 
 ---
 
+## 0.3.0 - 2026-12-03
+
+### Only people you have added can sign in
+
+**What changed.** Sign-up is closed by default. Before, anyone who could
+receive a link, or who had a Google account, got their own account just by
+signing in. That did not matter while links were only printed in the terminal,
+but it did as soon as email or Google sign-in was connected. Now
+`npm run add-person their@email.com` lets someone in, setup adds the owner,
+and the login page says why it refused someone.
+
+It also fixes Google sign-in for the account setup makes. Its email was marked
+unverified, so Google refused to connect to it until they had used a link once.
+
+**Files.** `src/lib/auth.ts` (`disableSignUp`, twice),
+`scripts/add-person.mjs` (new), `package.json` (the `add-person` line),
+`src/app/login/` (all three files), `scripts/signin-link.mjs` (last line),
+`scripts/setup.mjs` (step 6), `docs/add-ons/letting-people-in.md` (new).
+
+**Applying it.** Worth it for any app that is not meant for the public. Ask
+first: if strangers are supposed to sign up, skip it. Everyone who already has
+an account keeps it, so look through the `user` table for anyone who should
+not be there. Copy `add-person.mjs` across as it is and add its `package.json`
+line. In `auth.ts`, add `disableSignUp: true` by hand to every sign-in method
+the app has, including `emailOTP` if it was added. Run `add-person` for the
+owner before deploying, so they cannot be locked out. The `setup.mjs` change
+does not matter to an app that is already set up.
+
+### Next.js 16.4.6
+
+**What changed.** Next.js goes from 16.3.4 to 16.4.6, which includes security
+fixes.
+
+**Files.** `package.json`, `package-lock.json`.
+
+**Applying it.** Worth doing for every app. Run
+`npm install next@16.4.6 --save-exact`, then `npm run build`, then deploy. If
+the app is already on something newer, skip it.
+
+---
+
 ## 0.2.2 - 2026-11-20
 
 ### Google sign-in always asks which account
