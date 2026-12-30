@@ -41,7 +41,8 @@ export const session = pgTable('session', {
 
 export const account = pgTable('account', {
   id: text('id').primaryKey(),
-  issuer: text('issuer').notNull(),
+  // Better Auth 1.7.32 no longer fills this in, so it has to be optional.
+  issuer: text('issuer'),
   accountId: text('account_id').notNull(),
   providerId: text('provider_id').notNull(),
   userId: text('user_id')

@@ -29,6 +29,48 @@ they should never be restored uninvited.
 
 ---
 
+## 0.3.1 - 2026-12-30
+
+### Security: Better Auth 1.7.32
+
+**What changed.** Better Auth goes from 1.7.2 to 1.7.32, which closes two
+holes that matter to apps built from this kit:
+
+- With emailed links and Google sign-in both on, someone who knew a person's
+  email address could sign in as them
+  ([advisory](https://github.com/advisories/GHSA-965c-763c-88jm)).
+- With Google sign-in on, someone who had not been added could still get an
+  account, even though sign-up is closed.
+
+**Files.** `package.json`, `package-lock.json`, `src/lib/schema/auth.ts`
+(`issuer` is no longer `.notNull()`).
+
+**Applying it.** Do this for every app, soonest for any with Google sign-in on.
+The order matters, because the new version stops filling in the `issuer`
+column:
+
+1. In `src/lib/schema/auth.ts`, change `issuer: text('issuer').notNull()` to
+   `issuer: text('issuer')`. If the app has no `issuer` line, skip steps 1 and 2.
+2. Run `npm run db:push` against the live database. The old version carries on
+   working after this.
+3. Run `npm install better-auth@1.7.32 --save-exact`, then `npm run build`, then
+   deploy.
+
+Deploying before step 2 stops people signing in with Google for the first time.
+
+### Security: Next.js 16.5.3
+
+**What changed.** Next.js goes from 16.4.6 to 16.5.3, which includes security
+fixes.
+
+**Files.** `package.json`, `package-lock.json`.
+
+**Applying it.** Worth doing for every app. Run
+`npm install next@16.5.3 --save-exact`, then `npm run build`, then deploy. If
+the app is already on something newer, skip it.
+
+---
+
 ## 0.3.0 - 2026-12-03
 
 ### Only people you have added can sign in
